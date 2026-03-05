@@ -18,14 +18,20 @@ def parseParams(_switchesVarDefaults):
             swVarDefaultMap[sw] = (param, default)
         paramMap[param] = default # set default values
     try:
+        paramMap['files'] = []
         while len(argv):
-            sw = argv[0]; del argv[0]
-            paramVar, defaultVal = swVarDefaultMap[sw]
-            if (defaultVal):
-                val = argv[0]; del argv[0]
-                paramMap[paramVar] = val
+            sw = argv[0]
+            if sw in swVarDefaultMap:
+                del argv[0]
+                paramVar, defaultVal = swVarDefaultMap[sw]
+                if (defaultVal):
+                    val = argv[0]; del argv[0]
+                    paramMap[paramVar] = val
+                else:
+                    paramMap[paramVar] = True
             else:
-                paramMap[paramVar] = True
+                paramMap['files'].append(argv[0])
+                del argv[0]
     except Exception as e:
         print("Problem parsing parameters (exception=%s)" % e)
         usage()
